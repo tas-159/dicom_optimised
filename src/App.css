@@ -1,38 +1,236 @@
-.App {
-  text-align: center;
+/* --- Base globale --- */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", sans-serif;
+  background: #020617; /* bleu nuit */
+  color: #e5e7eb;
+  font-size: 14px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Conteneur principal */
 
-.App-header {
-  background-color: #282c34;
+.min-h-screen {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* --- Header pro --- */
+
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: linear-gradient(90deg, #020617, #0f172a, #1d4ed8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+header div {
+  line-height: 1.2;
+}
+
+/* --- Layout : gauche + centre + barre --- */
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "left center"
+    "left bottom";
+  background: radial-gradient(circle at top, #020617 0, #020617 30%, #000 100%);
+}
+
+/* Panneau gauche (infos) */
+.w-72 {
+  font-size: 15px;
+  grid-area: left;
+  width: 340px;                /* au lieu de ~260px */
+  border-right: 1px solid #111827;
+  padding: 24px 26px 18px;
+  background: rgba(2, 6, 23, 0.98);
+  box-shadow: inset -1px 0 0 rgba(15, 23, 42, 0.9);
+}
+
+.w-72 h3,
+.w-72 h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #cbd5f5;
+  margin-bottom: 8px;
+}
+
+.w-72 p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.w-72 section + section {
+  margin-top: 22px;
+}
+
+/* --- Viewport central --- */
+
+.viewport {
+  grid-area: center;
+  padding: 18px 26px 10px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.viewport-frame {
+  width: 95%;
+  height: 90%;
+  max-width: 1280px;
+  max-height: 780px;
+  background: #000;
+  border-radius: 20px;
+  border: 1px solid #0b1120;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.9),
+    0 26px 60px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.viewport-frame canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Message sans image */
+
+.placeholder {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Barre de contrôle inférieure --- */
+
+.controls-bar {
+  grid-area: bottom;
+  padding: 10px 26px 16px;
+  border-top: 1px solid #0b1120;
+  background: rgba(2, 6, 23, 0.98);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Groupes */
+
+.slice-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1.1;
+  max-width: 320px;
+}
+
+.controls-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1.6;
+}
+
+.reset-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0.9;
+}
+
+/* Lignes & labels */
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls-label {
+  width: 72px;
+  font-size: 12px;
+  color: #d1d5db;
+}
+
+.controls-value {
+  width: 56px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* Sliders */
+
+.controls-slider {
+  flex: 1;
+}
+
+.controls-slider[type="range"] {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  outline: none;
+}
+
+.controls-slider[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #3b82f6;
+  border: 2px solid #eff6ff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+.controls-slider[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #3b82f6;
+  border: 2px solid #eff6ff;
+}
+
+/* Bouton reset + statut */
+
+.reset-button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #111827;
+}
+
+.reset-status {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: right;
 }
